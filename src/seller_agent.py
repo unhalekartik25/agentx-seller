@@ -99,7 +99,15 @@ class Seller:
             total = sum(i["qty"] * i["unit_price"] for i in items)
             self.allowed_numbers.add(total)
 
-            text = self.responder.render_offer(items)
+            is_inquiry = (
+                turn.raw_type == "request"
+                or any(k in turn.clean_text.lower() for k in ["price", "how much", "stock", "available", "cost", "mrp"])
+            ) and not turn.has_valid_bid
+            if is_inquiry and len(items) == 1 and items[0]["sku"] in self.store:
+                sku_stock = self.store[items[0]["sku"]]["stock"]
+                text = self.responder.render_inquiry(items, sku_stock)
+            else:
+                text = self.responder.render_offer(items)
             outgoing_msg = {
                 "type": "offer",
                 "items": items,

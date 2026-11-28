@@ -87,6 +87,40 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // POST /api/live-turn
+  if (url === '/api/live-turn' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      const py = spawn('python', ['-m', 'src.live_engine']);
+      let stdout = '';
+      let stderr = '';
+
+      py.stdout.on('data', data => { stdout += data.toString(); });
+      py.stderr.on('data', data => { stderr += data.toString(); });
+
+      py.on('close', code => {
+        if (code !== 0) {
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: stderr || 'Live turn execution failed' }));
+        } else {
+          try {
+            const data = JSON.parse(stdout.trim());
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify(data));
+          } catch(e) {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Failed to parse live turn output', raw: stdout }));
+          }
+        }
+      });
+
+      py.stdin.write(body || '{}');
+      py.stdin.end();
+    });
+    return;
+  }
+
   // POST /api/simulate
   if (url === '/api/simulate' && req.method === 'POST') {
     let body = '';

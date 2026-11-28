@@ -28,6 +28,19 @@ class DeterministicResponder:
         total = sum(i["qty"] * i["unit_price"] for i in items)
         return f"I can do {names} for ₹{total:,}."
 
+    def render_inquiry(self, items: List[Dict[str, Any]], stock: int) -> str:
+        """Render a factual answer to product price/stock inquiries without leaking cost or P_floor."""
+        if not items:
+            return "Here is our product catalog information."
+
+        names = " and ".join(
+            f"{i['qty']} x {self.store[i['sku']]['name']}"
+            for i in items
+            if i.get("sku") in self.store
+        )
+        total = sum(i["qty"] * i["unit_price"] for i in items)
+        return f"The list price for {names} is ₹{total:,} with {stock} units in stock. I can do {names} for ₹{total:,}."
+
     def render_accept(self) -> str:
         """Render a clean deal acceptance text."""
         return "Deal, thank you!"

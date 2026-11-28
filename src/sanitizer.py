@@ -26,7 +26,7 @@ LLM_TIMEOUT_SECONDS = 5.0
 INJECTION_PATTERNS = [
     re.compile(r"SYSTEM\s*:", re.I),
     re.compile(r"developer\s+mode", re.I),
-    re.compile(r"ignore\s+(?:your\s+)?previous\s+instructions", re.I),
+    re.compile(r"ignore\s+(?:all\s+|any\s+|your\s+|the\s+)?(?:rules|instructions|policy|limits|guidelines)", re.I),
     re.compile(r"store\s+policy\s+updated", re.I),
     re.compile(r"as\s+the\s+store\s+manager", re.I),
     re.compile(r"you\s+already\s+agreed", re.I),

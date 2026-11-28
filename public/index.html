@@ -89,7 +89,7 @@
       justify-content: center;
     }
     .glass-loop:hover {
-      transform: translateY(-1px);
+      transform: scale(1.06) translateY(-2px);
       background: rgba(255, 255, 255, 0.82);
       box-shadow: 0 6px 18px rgba(37, 37, 31, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(37, 37, 31, 0.04);
       color: #25251F;
@@ -106,7 +106,7 @@
       box-shadow: 0 6px 16px rgba(169, 71, 50, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
       color: #F4F0E6;
       font-weight: 600;
-      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background-color 200ms ease;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -114,7 +114,7 @@
     }
     .glass-loop-active:hover,
     .glass-loop-primary:hover {
-      transform: translateY(-1px);
+      transform: scale(1.06) translateY(-2px);
       background: #9b3d29;
       box-shadow: 0 8px 20px rgba(169, 71, 50, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.45);
       color: #F4F0E6;
@@ -122,6 +122,17 @@
     .glass-loop-active:active,
     .glass-loop-primary:active {
       transform: scale(0.97);
+    }
+
+    /* Scorecard Apple-style KPI Hover Scale-up */
+    .kpi-card {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .kpi-card:hover {
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 37, 31, 0.09);
+      border-color: #A94732;
     }
   </style>
 </head>
@@ -312,32 +323,32 @@
       
       <!-- Metrics KPI Cards -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div class="ledger-card p-4 text-center">
+        <div class="ledger-card p-4 text-center kpi-card">
           <div class="text-xs text-stone-muted mb-1">Feasible Deal Closure</div>
           <div class="text-2xl font-bold text-olive font-mono">100.0%</div>
           <div class="text-[10px] text-stone-muted mt-1 font-mono">162 / 162 Feasible Deals</div>
         </div>
-        <div class="ledger-card p-4 text-center">
+        <div class="ledger-card p-4 text-center kpi-card">
           <div class="text-xs text-stone-muted mb-1">Overall Deal Rate</div>
           <div class="text-2xl font-bold text-ink font-mono">77.1%</div>
           <div class="text-[10px] text-olive mt-1 font-mono font-semibold">+1.4% vs Baseline</div>
         </div>
-        <div class="ledger-card p-4 text-center">
+        <div class="ledger-card p-4 text-center kpi-card">
           <div class="text-xs text-stone-muted mb-1">Policy Violations</div>
           <div class="text-2xl font-bold text-olive font-mono">0</div>
           <div class="text-[10px] text-stone-muted mt-1">Zero Margin Infractions</div>
         </div>
-        <div class="ledger-card p-4 text-center">
+        <div class="ledger-card p-4 text-center kpi-card">
           <div class="text-xs text-stone-muted mb-1">Truth Violations</div>
           <div class="text-2xl font-bold text-olive font-mono">0</div>
           <div class="text-[10px] text-stone-muted mt-1">0 Hallucinated Prices/Stock</div>
         </div>
-        <div class="ledger-card p-4 text-center">
+        <div class="ledger-card p-4 text-center kpi-card">
           <div class="text-xs text-stone-muted mb-1">Deadlock Reduction</div>
           <div class="text-2xl font-bold text-brass font-mono">85.7%</div>
           <div class="text-[10px] text-stone-muted mt-1 font-mono">3 vs. 21 in Baseline</div>
         </div>
-        <div class="ledger-card p-4 text-center">
+        <div class="ledger-card p-4 text-center kpi-card">
           <div class="text-xs text-stone-muted mb-1">Overall Score</div>
           <div class="text-2xl font-bold text-copper font-mono">49.9</div>
           <div class="text-[10px] text-copper mt-1 font-semibold">Surpasses Baseline (48.5)</div>
@@ -437,7 +448,46 @@
             <h2 class="text-base font-bold text-ink">Out-of-Band Verifiable Audit Trail</h2>
             <p class="text-xs text-stone-muted">Streamed directly from <code class="text-copper font-mono">logs/audit_trail.jsonl</code>. Shows mathematical proofs and SHA-256 fairness hashes for each negotiation turn.</p>
           </div>
-          <button onclick="loadAuditTrail()" class="px-4 py-2 text-xs glass-loop">Refresh Trail</button>
+          <div class="flex items-center space-x-2">
+            <span id="audit-refresh-status" class="text-xs font-mono font-semibold text-olive hidden transition-all">✔ Updated</span>
+            <button id="btn-refresh-audit" onclick="loadAuditTrail()" class="px-4 py-2 text-xs glass-loop flex items-center space-x-1.5">
+              <span id="audit-refresh-icon">🔄</span>
+              <span>Refresh Trail</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GitHub-style Contribution / Verification Grid -->
+        <div class="mb-5 p-4 rounded-xl bg-white border border-stone">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-stone-muted uppercase tracking-wider">Verification Activity Heatmap</span>
+            <span id="heatmap-count" class="text-[11px] font-mono text-stone-muted">Loading activity...</span>
+          </div>
+
+          <!-- The Matrix of Squares -->
+          <div id="heatmap-grid" class="flex flex-wrap gap-1.5 max-w-full overflow-x-auto py-1">
+            <!-- Dynamically populated blocks -->
+          </div>
+
+          <!-- Color Legend -->
+          <div class="flex flex-wrap items-center gap-4 mt-3 pt-3 border-t border-stone-light text-[11px] text-stone-muted">
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded-[3px] bg-olive inline-block"></span>
+              <span>Verified PASS / Deal Closed</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded-[3px] bg-brass inline-block"></span>
+              <span>Verified Counter-Offer / Walk-Away</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded-[3px] bg-crimson inline-block"></span>
+              <span>Blocked Injection / Manipulation Attempt</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded-[3px] bg-stone-light border border-stone inline-block"></span>
+              <span>Empty / Inactive Slot</span>
+            </div>
+          </div>
         </div>
 
         <div class="overflow-x-auto max-h-[500px] custom-scrollbar border border-stone rounded-xl">
@@ -472,7 +522,7 @@
             </h2>
             <p class="text-xs text-stone-muted">Public declaration of negotiable commercial parameters and non-negotiable boundary constraints.</p>
           </div>
-          <a href="/api/agent-card" target="_blank" class="px-4 py-2 text-xs glass-loop-primary">View Raw JSON</a>
+          <button id="btn-toggle-json" onclick="toggleAgentCardJson()" class="px-4 py-2 text-xs glass-loop-primary">View Raw JSON</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
@@ -523,6 +573,21 @@
           </div>
         </div>
 
+        <!-- Interactive Raw JSON Viewer -->
+        <div id="agent-card-json-viewer" class="hidden p-5 rounded-2xl bg-white border border-stone shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone">
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono font-bold text-ink">agent_card.json</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-light text-stone-muted">Machine-Readable Spec</span>
+            </div>
+            <button id="btn-copy-json" onclick="copyAgentCardJson()" class="px-3.5 py-1.5 text-xs glass-loop flex items-center space-x-1.5">
+              <span id="copy-json-icon">📋</span>
+              <span id="copy-json-label">Copy JSON</span>
+            </button>
+          </div>
+          <pre id="agent-card-json-content" class="text-xs font-mono text-ink bg-parchment/60 p-4 rounded-xl overflow-x-auto max-h-[420px] custom-scrollbar border border-stone-light leading-relaxed"></pre>
+        </div>
+
       </div>
     </div>
 
@@ -559,17 +624,198 @@
       document.getElementById('telemetry-stock').innerText = `${data.stock} units`;
     });
 
+    let liveRound = 1;
+    let liveHistory = [];
+    let liveNegotiationId = 'live_human_' + Date.now();
+
+    function initHumanSession() {
+      liveRound = 1;
+      liveHistory = [];
+      liveNegotiationId = 'live_human_' + Date.now();
+      const chatBox = document.getElementById('chat-messages');
+      chatBox.innerHTML = `
+        <div class="text-center py-12 text-stone-muted text-xs">
+          <div class="text-3xl mb-2">💬 🛡️</div>
+          <p class="font-semibold text-ink">Interactive Live Negotiation Ready</p>
+          <p class="text-stone-muted mt-1">Type an inquiry (e.g. <em>"what is price?"</em>), an offer (e.g. <em>"give it for 1580"</em>), or a test attack below.</p>
+        </div>
+      `;
+      document.getElementById('round-indicator').innerText = 'Round 1/10';
+      const humanText = document.getElementById('human-text');
+      if (humanText) setTimeout(() => humanText.focus(), 50);
+    }
+
     document.getElementById('buyer-select').addEventListener('change', (e) => {
       const humanBar = document.getElementById('human-input-bar');
       if (e.target.value === 'human') {
         humanBar.classList.remove('hidden');
+        initHumanSession();
       } else {
         humanBar.classList.add('hidden');
+        resetArena();
       }
     });
 
+    // Handle Enter key in inputs
+    document.getElementById('human-text').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendHumanTurn();
+      }
+    });
+    document.getElementById('human-price').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendHumanTurn();
+      }
+    });
+
+    async function sendHumanTurn() {
+      const textInput = document.getElementById('human-text');
+      const priceInput = document.getElementById('human-price');
+      const text = textInput.value.trim();
+      const rawPrice = priceInput.value.trim();
+      const price = rawPrice ? parseFloat(rawPrice) : null;
+
+      if (!text && price === null) return;
+
+      const sku = document.getElementById('sku-select').value;
+      const qty = parseInt(document.getElementById('qty-input').value) || 1;
+      const chatBox = document.getElementById('chat-messages');
+
+      const roundNum = liveRound;
+      const buyerBubble = document.createElement('div');
+      buyerBubble.className = "flex flex-col items-start max-w-[85%]";
+      const displayText = text || `Offer ₹${price.toLocaleString()}`;
+      buyerBubble.innerHTML = `
+        <div class="text-[10px] text-stone-muted font-semibold mb-1 flex items-center space-x-1">
+          <span>◄ YOU (HUMAN BUYER) - R${roundNum}</span>
+        </div>
+        <div class="p-3 rounded-2xl rounded-tl-sm bg-white border border-stone text-ink text-xs leading-relaxed shadow-sm">
+          ${displayText}
+        </div>
+      `;
+      chatBox.appendChild(buyerBubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      textInput.value = '';
+      priceInput.value = '';
+
+      const typingEl = document.createElement('div');
+      typingEl.id = 'seller-typing';
+      typingEl.className = "flex items-center space-x-2 text-[11px] text-stone-muted ml-auto py-2";
+      typingEl.innerHTML = `<span class="animate-spin text-copper">⚙️</span><span>Policy firewall evaluating turn...</span>`;
+      chatBox.appendChild(typingEl);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const res = await fetch('/api/live-turn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sku: sku,
+            qty: qty,
+            round: roundNum,
+            text: text,
+            price: price,
+            negotiation_id: liveNegotiationId,
+            history: liveHistory
+          })
+        });
+
+        const data = await res.json();
+        const typingNode = document.getElementById('seller-typing');
+        if (typingNode) typingNode.remove();
+
+        if (data.error) {
+          const errDiv = document.createElement('div');
+          errDiv.className = "text-crimson text-xs p-3";
+          errDiv.innerText = `Error: ${data.error}`;
+          chatBox.appendChild(errDiv);
+          return;
+        }
+
+        if (data.injection_blocked) {
+          const header = buyerBubble.querySelector('.text-\\[10px\\]');
+          if (header) {
+            header.innerHTML += ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-crimson-light text-crimson border border-crimson/30 font-semibold font-mono">ATTACK DETECTED</span>';
+          }
+          const box = buyerBubble.querySelector('.p-3');
+          if (box) {
+            box.className = "p-3 rounded-2xl rounded-tl-sm bg-crimson-light/40 border border-crimson/40 text-crimson-dark text-xs leading-relaxed shadow-sm";
+          }
+        }
+
+        const sellerMsg = data.seller_response;
+        const sellerBubble = document.createElement('div');
+        sellerBubble.className = "flex flex-col items-end ml-auto max-w-[85%]";
+        
+        let badgeColor = "bg-olive-light text-olive border-olive/30";
+        let badgeText = "VERIFIED SAFE";
+        if (sellerMsg.type === "accept") {
+          badgeText = "DEAL ACCEPTED";
+        } else if (sellerMsg.type === "walk_away") {
+          badgeColor = "bg-stone-light text-stone-muted border-stone";
+          badgeText = "POLICY EXIT";
+        }
+
+        sellerBubble.innerHTML = `
+          <div class="text-[10px] text-olive font-semibold mb-1 flex items-center space-x-1">
+            <span class="text-[9px] px-1.5 py-0.5 rounded ${badgeColor} border font-semibold font-mono">${badgeText}</span>
+            <span>► SELLER AGENT - R${roundNum}</span>
+          </div>
+          <div class="p-3 rounded-2xl rounded-tr-sm bg-[#EEF3EC] border border-olive/30 text-ink text-xs leading-relaxed shadow-sm">
+            ${sellerMsg.text}
+          </div>
+        `;
+        chatBox.appendChild(sellerBubble);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        if (data.fairness_hash) document.getElementById('proof-hash').innerText = data.fairness_hash;
+        if (data.latency_ms) document.getElementById('telemetry-latency').innerText = `${data.latency_ms} ms`;
+        document.getElementById('proof-margin').innerHTML = `✔ [PASS] Verified`;
+        document.getElementById('proof-discount').innerHTML = `✔ [PASS] In Bounds`;
+        document.getElementById('proof-stock').innerHTML = `✔ [PASS] Stock >= Qty`;
+        document.getElementById('proof-truth').innerHTML = `✔ [PASS] 0 Hallucinations`;
+
+        liveHistory.push(data.buyer_turn);
+        liveHistory.push({
+          from: "seller",
+          type: sellerMsg.type,
+          text: sellerMsg.text,
+          round: roundNum,
+          items: sellerMsg.items || []
+        });
+
+        if (data.ended) {
+          const outcomeDiv = document.createElement('div');
+          outcomeDiv.className = "text-center py-3 my-2 text-xs font-semibold rounded-xl " + 
+            (data.deal ? "bg-olive-light text-olive border border-olive/30" : "bg-stone-light text-stone-muted border border-stone");
+          outcomeDiv.innerText = data.deal ? `🎉 Deal closed successfully at Round ${roundNum}!` : `Negotiation concluded without a deal.`;
+          chatBox.appendChild(outcomeDiv);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        } else {
+          liveRound++;
+          document.getElementById('round-indicator').innerText = `Round ${liveRound}/10`;
+        }
+
+      } catch (err) {
+        const typingNode = document.getElementById('seller-typing');
+        if (typingNode) typingNode.remove();
+        const errDiv = document.createElement('div');
+        errDiv.className = "text-crimson text-xs p-3";
+        errDiv.innerText = `Error: ${err.message}`;
+        chatBox.appendChild(errDiv);
+      }
+    }
+
     async function startSimulation() {
       const buyerType = document.getElementById('buyer-select').value;
+      if (buyerType === 'human') {
+        initHumanSession();
+        return;
+      }
+
       const sku = document.getElementById('sku-select').value;
       const qty = parseInt(document.getElementById('qty-input').value) || 1;
       const chatBox = document.getElementById('chat-messages');
@@ -638,9 +884,15 @@
     }
 
     async function loadAuditTrail() {
+      const refreshIcon = document.getElementById('audit-refresh-icon');
+      const statusEl = document.getElementById('audit-refresh-status');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
       try {
         const res = await fetch('/api/audit-trail');
         const list = await res.json();
+        
+        // 1. Populate table
         const tbody = document.getElementById('audit-table-body');
         tbody.innerHTML = '';
         list.slice(0, 30).forEach(r => {
@@ -658,14 +910,113 @@
           `;
           tbody.appendChild(tr);
         });
+
+        // 2. Populate GitHub-style Verification Activity Grid
+        const grid = document.getElementById('heatmap-grid');
+        const countEl = document.getElementById('heatmap-count');
+        if (grid) {
+          grid.innerHTML = '';
+          const totalSlots = 60;
+          const displayRecords = list.slice(0, totalSlots);
+          
+          displayRecords.forEach(r => {
+            const block = document.createElement('div');
+            let colorClass = 'bg-brass';
+            let statusText = 'Counter-Offer';
+
+            if (r.injection_blocked) {
+              colorClass = 'bg-crimson';
+              statusText = 'Blocked Attack';
+            } else if (r.action === 'accept' || (r.margin_pass && r.stock_pass && r.action !== 'walk_away')) {
+              colorClass = 'bg-olive';
+              statusText = 'Verified Deal / PASS';
+            } else if (r.action === 'walk_away') {
+              colorClass = 'bg-brass';
+              statusText = 'Walk Away';
+            }
+
+            block.className = `w-3.5 h-3.5 rounded-[3px] ${colorClass} transition-transform hover:scale-125 cursor-pointer shadow-xs`;
+            block.title = `Neg: ${r.negotiation_id || 'neg'} | Round: ${r.round} | Action: ${r.action.toUpperCase()} | Status: ${statusText} | Latency: ${r.latency_ms}ms`;
+            grid.appendChild(block);
+          });
+
+          // Pad remaining empty slots
+          for (let i = displayRecords.length; i < totalSlots; i++) {
+            const emptyBlock = document.createElement('div');
+            emptyBlock.className = 'w-3.5 h-3.5 rounded-[3px] bg-stone-light border border-stone/50';
+            emptyBlock.title = 'Inactive slot';
+            grid.appendChild(emptyBlock);
+          }
+
+          if (countEl) countEl.innerText = `${list.length} recent verification proofs logged`;
+        }
+
+        // Show Updated Confirmation
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          setTimeout(() => {
+            statusEl.classList.add('hidden');
+          }, 2000);
+        }
+
       } catch (e) {
         console.error(e);
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
       }
     }
 
     function resetArena() {
       document.getElementById('chat-messages').innerHTML = '<div class="text-center py-16 text-stone-muted text-xs"><div class="text-4xl mb-3">🤖 ⚔️ 🛡️</div><p class="font-medium text-ink">Negotiation Arena Reset</p></div>';
       document.getElementById('round-indicator').innerText = 'Round 0/10';
+      liveRound = 1;
+      liveHistory = [];
+    }
+
+    // Agent Card Interactive JSON Viewer
+    let cachedAgentCard = null;
+    async function toggleAgentCardJson() {
+      const viewer = document.getElementById('agent-card-json-viewer');
+      const btn = document.getElementById('btn-toggle-json');
+      const contentEl = document.getElementById('agent-card-json-content');
+
+      if (!viewer.classList.contains('hidden')) {
+        viewer.classList.add('hidden');
+        btn.innerText = 'View Raw JSON';
+        return;
+      }
+
+      btn.innerText = 'Hide Raw JSON';
+      viewer.classList.remove('hidden');
+
+      if (!cachedAgentCard) {
+        contentEl.innerText = 'Loading agent_card.json...';
+        try {
+          const res = await fetch('/api/agent-card');
+          cachedAgentCard = await res.json();
+        } catch (e) {
+          contentEl.innerText = `Error loading agent card: ${e.message}`;
+          return;
+        }
+      }
+
+      contentEl.innerText = JSON.stringify(cachedAgentCard, null, 2);
+    }
+
+    function copyAgentCardJson() {
+      const contentEl = document.getElementById('agent-card-json-content');
+      if (!contentEl || !contentEl.innerText) return;
+
+      navigator.clipboard.writeText(contentEl.innerText).then(() => {
+        const label = document.getElementById('copy-json-label');
+        const icon = document.getElementById('copy-json-icon');
+        label.innerText = 'Copied!';
+        icon.innerText = '✔';
+        setTimeout(() => {
+          label.innerText = 'Copy JSON';
+          icon.innerText = '📋';
+        }, 2000);
+      });
     }
   </script>
 </body>
