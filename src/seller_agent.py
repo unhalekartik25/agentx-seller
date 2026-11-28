@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from src.bundle_engine import BundleEngine
 from src.config import redact_secrets
 from src.policy_firewall import PolicyFirewall
 from src.responder import DeterministicResponder
@@ -32,6 +33,7 @@ class Seller:
         self.sanitizer = InputSanitizer(store, policy)
         self.strategy = PricingStrategy(self.firewall)
         self.responder = DeterministicResponder(store)
+        self.bundler = BundleEngine(self.firewall)
 
         self.negotiation_id = ""
         self.last_buyer_bid: Optional[List[Dict[str, Any]]] = None
