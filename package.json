@@ -1,0 +1,17 @@
+{
+  "name": "agentx-seller-dashboard",
+  "version": "1.0.0",
+  "description": "Interactive Web Dashboard for Verifiable Policy-Locked Seller Agent",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "agentic-commerce",
+    "techfest",
+    "rezolve-ai",
+    "seller-agent"
+  ],
+  "author": "Techfest IIT Bombay Team",
+  "license": "MIT"
+}
