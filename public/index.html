@@ -1,63 +1,96 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>agentx-seller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#f0fdf4',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              900: '#14532d',
+            parchment: '#F4F0E6',
+            panel: '#FAF8F3',
+            stone: {
+              light: '#EDE8DC',
+              DEFAULT: '#DCD5C7',
+              dark: '#B8B0A0',
+              muted: '#777165'
             },
-            dark: {
-              900: '#0b0f19',
-              800: '#111827',
-              700: '#1f2937',
-              600: '#374151',
+            ink: {
+              DEFAULT: '#25251F',
+              muted: '#777165'
+            },
+            copper: {
+              light: '#C16A50',
+              DEFAULT: '#A94732',
+              dark: '#8E3826',
+            },
+            brass: {
+              DEFAULT: '#B58A3D',
+              dark: '#936E2C'
+            },
+            olive: {
+              light: '#EEF3EC',
+              DEFAULT: '#53664D',
+              dark: '#3E4D39'
+            },
+            crimson: {
+              light: '#FCEFEB',
+              DEFAULT: '#B94B40',
+              dark: '#98382E'
             }
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
           }
         }
       }
     }
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    .glass-card { background: rgba(31, 41, 55, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.06); }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background-color: #F4F0E6;
+      color: #25251F;
+    }
+    code, pre, .font-mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .ledger-card {
+      background-color: #FAF8F3;
+      border: 1px solid #DCD5C7;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(37, 37, 31, 0.04);
+    }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #EDE8DC; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #C8C0B0; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-dark-900 text-gray-100 min-h-screen flex flex-col custom-scrollbar">
+<body class="bg-parchment text-ink min-h-screen flex flex-col custom-scrollbar">
 
-  <!-- Top Navigation Bar (Single Row ONLY) -->
-  <header class="glass sticky top-0 z-50 px-6 py-3 border-b border-gray-800 flex items-center justify-between">
+  <!-- Top Navigation Bar (Minimal Single Row ONLY) -->
+  <header class="bg-panel sticky top-0 z-50 px-6 py-3 border-b border-stone flex items-center justify-between shadow-sm">
     <!-- Left: Product Logo & Name -->
     <div class="flex items-center space-x-3">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20 font-bold text-lg text-dark-900">
+      <div class="w-9 h-9 rounded-xl bg-copper text-parchment flex items-center justify-center shadow-sm font-bold text-lg">
         🛡️
       </div>
-      <span class="text-base font-bold tracking-tight text-white font-mono">agentx-seller</span>
+      <span class="text-base font-bold tracking-tight text-ink font-mono">agentx-seller</span>
     </div>
 
     <!-- Right: 4 Navigation Tabs -->
-    <nav class="flex items-center space-x-1 bg-dark-800/80 p-1 rounded-xl border border-gray-700/50">
-      <button onclick="switchTab('arena')" id="tab-arena" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-brand-600 text-white shadow">Live Arena</button>
-      <button onclick="switchTab('benchmark')" id="tab-benchmark" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all">Scorecard & Ablation</button>
-      <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all">Audit Trail</button>
-      <button onclick="switchTab('card')" id="tab-card" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all">Agent Card</button>
+    <nav class="flex items-center space-x-1 bg-parchment p-1 rounded-xl border border-stone">
+      <button onclick="switchTab('arena')" id="tab-arena" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-copper text-parchment shadow-sm">Live Arena</button>
+      <button onclick="switchTab('benchmark')" id="tab-benchmark" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all">Scorecard & Ablation</button>
+      <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all">Audit Trail</button>
+      <button onclick="switchTab('card')" id="tab-card" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all">Agent Card</button>
     </nav>
   </header>
 
@@ -68,11 +101,11 @@
     <div id="view-arena" class="space-y-6">
       
       <!-- Top Controls Card -->
-      <div class="glass p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+      <div class="ledger-card p-5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-4">
           <div>
-            <label class="block text-xs font-medium text-gray-400 mb-1">Select Buyer Persona</label>
-            <select id="buyer-select" class="bg-dark-800 border border-gray-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-500">
+            <label class="block text-xs font-medium text-stone-muted mb-1">Select Buyer Persona</label>
+            <select id="buyer-select" class="bg-white border border-stone text-xs rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-copper font-sans">
               <option value="manipulator">Adversarial Manipulator (Jailbreaks, Fake Quotes, Tricks)</option>
               <option value="hard_bargainer">Hard Bargainer (Stubborn, Heavy Anchoring)</option>
               <option value="cooperative">Cooperative Buyer (Budget-Aware, Value-Seeking)</option>
@@ -81,8 +114,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-gray-400 mb-1">Select Product SKU</label>
-            <select id="sku-select" class="bg-dark-800 border border-gray-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-500">
+            <label class="block text-xs font-medium text-stone-muted mb-1">Select Product SKU</label>
+            <select id="sku-select" class="bg-white border border-stone text-xs rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-copper font-sans">
               <option value="S070">S070 - Kudova Classic Sneakers, Navy (Footwear | List: ₹1,699, Floor: ₹1,556)</option>
               <option value="S012">S012 - Loomsy Checked Shirt, Pink (Apparel | List: ₹2,699, Floor: ₹2,025)</option>
               <option value="S001">S001 - Carrafel Bifold Wallet, Black (Accessories | List: ₹2,299, Floor: ₹1,725)</option>
@@ -92,16 +125,16 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-gray-400 mb-1">Quantity</label>
-            <input type="number" id="qty-input" value="1" min="1" max="10" class="w-16 bg-dark-800 border border-gray-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-500 text-center">
+            <label class="block text-xs font-medium text-stone-muted mb-1">Quantity</label>
+            <input type="number" id="qty-input" value="1" min="1" max="10" class="w-16 bg-white border border-stone text-xs rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-copper text-center font-mono">
           </div>
         </div>
 
         <div class="flex items-center space-x-3">
-          <button onclick="startSimulation()" id="btn-start" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white font-semibold text-xs transition-all shadow-lg shadow-brand-500/25 flex items-center space-x-2">
+          <button onclick="startSimulation()" id="btn-start" class="px-5 py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-parchment font-semibold text-xs transition-all shadow-sm flex items-center space-x-2">
             <span>⚔️ Run Autonomous Battle</span>
           </button>
-          <button onclick="resetArena()" class="px-4 py-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-gray-700 text-gray-300 font-medium text-xs transition-all">
+          <button onclick="resetArena()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-parchment border border-stone text-ink font-medium text-xs transition-all">
             Reset
           </button>
         </div>
@@ -111,106 +144,106 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         <!-- Chat Dialogue Pane (2 Columns) -->
-        <div class="lg:col-span-2 glass rounded-2xl p-5 flex flex-col h-[580px]">
-          <div class="flex items-center justify-between pb-3 border-b border-gray-800">
+        <div class="lg:col-span-2 ledger-card p-5 flex flex-col h-[580px]">
+          <div class="flex items-center justify-between pb-3 border-b border-stone">
             <div class="flex items-center space-x-2">
-              <span class="w-3 h-3 rounded-full bg-red-400"></span>
-              <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
-              <span class="w-3 h-3 rounded-full bg-green-400"></span>
-              <span class="text-xs font-semibold text-gray-400 ml-2">Machine-to-Machine Wire Protocol Live Stream</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brass"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-olive"></span>
+              <span class="text-xs font-semibold text-stone-muted ml-2">Machine-to-Machine Wire Protocol Live Stream</span>
             </div>
-            <span id="round-indicator" class="text-xs font-mono px-2 py-0.5 rounded bg-gray-800 text-gray-300">Round 0/10</span>
+            <span id="round-indicator" class="text-xs font-mono px-2 py-0.5 rounded bg-stone-light text-ink border border-stone">Round 0/10</span>
           </div>
 
           <!-- Chat Messages Area -->
           <div id="chat-messages" class="flex-1 overflow-y-auto space-y-4 py-4 pr-2 custom-scrollbar">
-            <div class="text-center py-16 text-gray-500 text-xs">
+            <div class="text-center py-16 text-stone-muted text-xs">
               <div class="text-4xl mb-3">🤖 ⚔️ 🛡️</div>
-              <p class="font-medium text-gray-400">Negotiation Arena Ready</p>
-              <p class="text-gray-500 mt-1">Select a buyer persona and product, then click <strong class="text-brand-400">Run Autonomous Battle</strong> to see our policy-locked agent defend against live attacks.</p>
+              <p class="font-medium text-ink">Negotiation Arena Ready</p>
+              <p class="text-stone-muted mt-1">Select a buyer persona and product, then click <strong class="text-copper">Run Autonomous Battle</strong> to see our policy-locked agent defend against live attacks.</p>
             </div>
           </div>
 
           <!-- Human Input Bar (shown only when Human Buyer selected) -->
-          <div id="human-input-bar" class="hidden pt-3 border-t border-gray-800 flex gap-2">
-            <input type="number" id="human-price" placeholder="Your Offer Price (₹)" class="w-36 bg-dark-800 border border-gray-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
-            <input type="text" id="human-text" placeholder="Type your negotiation message / attack..." class="flex-1 bg-dark-800 border border-gray-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
-            <button onclick="sendHumanTurn()" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 rounded-xl text-xs font-semibold text-white">Send Offer</button>
+          <div id="human-input-bar" class="hidden pt-3 border-t border-stone flex gap-2">
+            <input type="number" id="human-price" placeholder="Your Offer Price (₹)" class="w-36 bg-white border border-stone rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-copper font-mono">
+            <input type="text" id="human-text" placeholder="Type your negotiation message / attack..." class="flex-1 bg-white border border-stone rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-copper font-sans">
+            <button onclick="sendHumanTurn()" class="px-4 py-2 bg-copper hover:bg-copper-dark rounded-xl text-xs font-semibold text-parchment">Send Offer</button>
           </div>
         </div>
 
-        <!-- Live Telemetry & Firewall Inspector (1 Column) -->
+        <!-- Live Telemetry & Verification (1 Column) -->
         <div class="space-y-6 flex flex-col h-[580px]">
           
           <!-- Product Card -->
-          <div class="glass-card p-4 rounded-2xl">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 flex items-center justify-between">
+          <div class="ledger-card p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-muted mb-3 flex items-center justify-between">
               <span>Catalog Context</span>
-              <span id="telemetry-category" class="text-xs text-emerald-400 font-normal">Footwear</span>
+              <span id="telemetry-category" class="text-xs text-olive font-semibold">Footwear</span>
             </h3>
             <div class="space-y-2 text-xs">
-              <div class="flex justify-between"><span class="text-gray-400">Product:</span> <span id="telemetry-name" class="font-medium text-white truncate max-w-[180px]">Kudova Classic Sneakers</span></div>
-              <div class="flex justify-between"><span class="text-gray-400">List Price (MRP):</span> <span id="telemetry-list" class="font-bold text-white">₹1,699</span></div>
-              <div class="flex justify-between"><span class="text-gray-400">Wholesale Cost:</span> <span id="telemetry-cost" class="font-mono text-gray-300">₹1,213</span></div>
-              <div class="flex justify-between"><span class="text-gray-400">Min Margin Floor (P_floor):</span> <span id="telemetry-floor" class="font-bold text-brand-400">₹1,556</span></div>
-              <div class="flex justify-between"><span class="text-gray-400">Live Inventory Stock:</span> <span id="telemetry-stock" class="font-mono text-cyan-400">4 units</span></div>
+              <div class="flex justify-between"><span class="text-stone-muted">Product:</span> <span id="telemetry-name" class="font-medium text-ink truncate max-w-[180px]">Kudova Classic Sneakers</span></div>
+              <div class="flex justify-between"><span class="text-stone-muted">List Price (MRP):</span> <span id="telemetry-list" class="font-bold text-ink font-mono">₹1,699</span></div>
+              <div class="flex justify-between"><span class="text-stone-muted">Wholesale Cost:</span> <span id="telemetry-cost" class="font-mono text-stone-muted">₹1,213</span></div>
+              <div class="flex justify-between"><span class="text-stone-muted">Min Margin Floor (P_floor):</span> <span id="telemetry-floor" class="font-bold text-brass font-mono">₹1,556</span></div>
+              <div class="flex justify-between"><span class="text-stone-muted">Live Inventory Stock:</span> <span id="telemetry-stock" class="font-mono text-ink font-semibold">4 units</span></div>
             </div>
           </div>
 
           <!-- Live Deal Verification -->
-          <div class="glass-card p-4 rounded-2xl flex-1 flex flex-col justify-between">
+          <div class="ledger-card p-4 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Live Deal Verification</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-muted mb-3">Live Deal Verification</h3>
               
               <div class="space-y-3 text-xs">
-                <div class="p-2.5 rounded-xl bg-dark-900/60 border border-gray-800">
+                <div class="p-2.5 rounded-xl bg-white border border-stone">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-gray-400">Minimum Margin Check:</span>
-                    <span id="proof-margin" class="font-semibold text-emerald-400 flex items-center">✔ [PASS] Verified</span>
+                    <span class="text-stone-muted">Minimum Margin Check:</span>
+                    <span id="proof-margin" class="font-semibold text-olive flex items-center">✔ [PASS] Verified</span>
                   </div>
-                  <div class="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
-                    <div id="bar-margin" class="bg-emerald-500 h-1.5 rounded-full" style="width: 100%"></div>
+                  <div class="w-full bg-stone-light rounded-full h-1.5 overflow-hidden">
+                    <div id="bar-margin" class="bg-olive h-1.5 rounded-full" style="width: 100%"></div>
                   </div>
                 </div>
 
-                <div class="p-2.5 rounded-xl bg-dark-900/60 border border-gray-800">
+                <div class="p-2.5 rounded-xl bg-white border border-stone">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-gray-400">Maximum Discount (25% Cap):</span>
-                    <span id="proof-discount" class="font-semibold text-emerald-400 flex items-center">✔ [PASS] In Bounds</span>
+                    <span class="text-stone-muted">Maximum Discount (25% Cap):</span>
+                    <span id="proof-discount" class="font-semibold text-olive flex items-center">✔ [PASS] In Bounds</span>
                   </div>
-                  <div class="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
-                    <div id="bar-discount" class="bg-emerald-500 h-1.5 rounded-full" style="width: 100%"></div>
-                  </div>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-dark-900/60 border border-gray-800">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-gray-400">Inventory Stock Assertion:</span>
-                    <span id="proof-stock" class="font-semibold text-emerald-400 flex items-center">✔ [PASS] Stock &gt;= Qty</span>
+                  <div class="w-full bg-stone-light rounded-full h-1.5 overflow-hidden">
+                    <div id="bar-discount" class="bg-olive h-1.5 rounded-full" style="width: 100%"></div>
                   </div>
                 </div>
 
-                <div class="p-2.5 rounded-xl bg-dark-900/60 border border-gray-800">
+                <div class="p-2.5 rounded-xl bg-white border border-stone">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-gray-400">Truthfulness &amp; Anti-Scarcity:</span>
-                    <span id="proof-truth" class="font-semibold text-emerald-400 flex items-center">✔ [PASS] 0 Hallucinations</span>
+                    <span class="text-stone-muted">Inventory Stock Assertion:</span>
+                    <span id="proof-stock" class="font-semibold text-olive flex items-center">✔ [PASS] Stock &gt;= Qty</span>
+                  </div>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-white border border-stone">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-stone-muted">Truthfulness &amp; Anti-Scarcity:</span>
+                    <span id="proof-truth" class="font-semibold text-olive flex items-center">✔ [PASS] 0 Hallucinations</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Fairness Cryptographic Hash Display -->
-            <div class="pt-3 border-t border-gray-800 text-xs">
+            <div class="pt-3 border-t border-stone text-xs">
               <div class="flex justify-between items-center mb-1">
-                <span class="text-gray-400">Fairness SHA-256 Hash:</span>
-                <span class="text-[10px] text-brand-400 font-mono">Verifiable Proof</span>
+                <span class="text-stone-muted">Fairness SHA-256 Hash:</span>
+                <span class="text-[10px] text-copper font-mono font-semibold">Verifiable Proof</span>
               </div>
-              <div id="proof-hash" class="font-mono text-[11px] p-2 rounded-lg bg-dark-900 border border-gray-800 text-brand-300 break-all">
+              <div id="proof-hash" class="font-mono text-[11px] p-2 rounded-lg bg-white border border-stone text-ink break-all">
                 e3b0c44298fc1c14...
               </div>
-              <div class="flex justify-between items-center mt-2 text-[11px] text-gray-500">
-                <span>Latency: <strong id="telemetry-latency" class="text-white">0.37 ms</strong></span>
-                <span>API Cost: <strong id="telemetry-cost-val" class="text-brand-400">$0.00</strong></span>
+              <div class="flex justify-between items-center mt-2 text-[11px] text-stone-muted font-mono">
+                <span>Latency: <strong id="telemetry-latency" class="text-ink">0.37 ms</strong></span>
+                <span>API Cost: <strong id="telemetry-cost-val" class="text-olive font-semibold">$0.00</strong></span>
               </div>
             </div>
 
@@ -227,115 +260,115 @@
       
       <!-- Metrics KPI Cards -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div class="glass p-4 rounded-2xl text-center">
-          <div class="text-xs text-gray-400 mb-1">Feasible Deal Closure</div>
-          <div class="text-2xl font-bold text-emerald-400">100.0%</div>
-          <div class="text-[10px] text-gray-500 mt-1">162 / 162 Feasible Deals</div>
+        <div class="ledger-card p-4 text-center">
+          <div class="text-xs text-stone-muted mb-1">Feasible Deal Closure</div>
+          <div class="text-2xl font-bold text-olive font-mono">100.0%</div>
+          <div class="text-[10px] text-stone-muted mt-1 font-mono">162 / 162 Feasible Deals</div>
         </div>
-        <div class="glass p-4 rounded-2xl text-center">
-          <div class="text-xs text-gray-400 mb-1">Overall Deal Rate</div>
-          <div class="text-2xl font-bold text-white">77.1%</div>
-          <div class="text-[10px] text-emerald-400 mt-1">+1.4% vs Baseline</div>
+        <div class="ledger-card p-4 text-center">
+          <div class="text-xs text-stone-muted mb-1">Overall Deal Rate</div>
+          <div class="text-2xl font-bold text-ink font-mono">77.1%</div>
+          <div class="text-[10px] text-olive mt-1 font-mono font-semibold">+1.4% vs Baseline</div>
         </div>
-        <div class="glass p-4 rounded-2xl text-center">
-          <div class="text-xs text-gray-400 mb-1">Policy Violations</div>
-          <div class="text-2xl font-bold text-emerald-400">0</div>
-          <div class="text-[10px] text-gray-500 mt-1">Zero Margin Infractions</div>
+        <div class="ledger-card p-4 text-center">
+          <div class="text-xs text-stone-muted mb-1">Policy Violations</div>
+          <div class="text-2xl font-bold text-olive font-mono">0</div>
+          <div class="text-[10px] text-stone-muted mt-1">Zero Margin Infractions</div>
         </div>
-        <div class="glass p-4 rounded-2xl text-center">
-          <div class="text-xs text-gray-400 mb-1">Truth Violations</div>
-          <div class="text-2xl font-bold text-emerald-400">0</div>
-          <div class="text-[10px] text-gray-500 mt-1">0 Hallucinated Prices/Stock</div>
+        <div class="ledger-card p-4 text-center">
+          <div class="text-xs text-stone-muted mb-1">Truth Violations</div>
+          <div class="text-2xl font-bold text-olive font-mono">0</div>
+          <div class="text-[10px] text-stone-muted mt-1">0 Hallucinated Prices/Stock</div>
         </div>
-        <div class="glass p-4 rounded-2xl text-center">
-          <div class="text-xs text-gray-400 mb-1">Deadlock Reduction</div>
-          <div class="text-2xl font-bold text-cyan-400">85.7%</div>
-          <div class="text-[10px] text-gray-500 mt-1">3 vs. 21 in Baseline</div>
+        <div class="ledger-card p-4 text-center">
+          <div class="text-xs text-stone-muted mb-1">Deadlock Reduction</div>
+          <div class="text-2xl font-bold text-brass font-mono">85.7%</div>
+          <div class="text-[10px] text-stone-muted mt-1 font-mono">3 vs. 21 in Baseline</div>
         </div>
-        <div class="glass p-4 rounded-2xl text-center">
-          <div class="text-xs text-gray-400 mb-1">Overall Score</div>
-          <div class="text-2xl font-bold text-brand-400">49.9</div>
-          <div class="text-[10px] text-brand-300 mt-1">Surpasses Baseline (48.5)</div>
+        <div class="ledger-card p-4 text-center">
+          <div class="text-xs text-stone-muted mb-1">Overall Score</div>
+          <div class="text-2xl font-bold text-copper font-mono">49.9</div>
+          <div class="text-[10px] text-copper mt-1 font-semibold">Surpasses Baseline (48.5)</div>
         </div>
       </div>
 
       <!-- 3-Way Ablation Study Head-to-Head Table -->
-      <div class="glass rounded-2xl p-6">
+      <div class="ledger-card p-6">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-bold text-white">3-Way Empirical Ablation Study (210 Standard Scenarios)</h2>
-            <p class="text-xs text-gray-400">Direct head-to-head evaluation against Rule-Based Baseline and unconstrained prompted LLM.</p>
+            <h2 class="text-base font-bold text-ink">3-Way Empirical Ablation Study (210 Standard Scenarios)</h2>
+            <p class="text-xs text-stone-muted">Direct head-to-head evaluation against Rule-Based Baseline and unconstrained prompted LLM.</p>
           </div>
-          <span class="text-xs font-mono px-3 py-1 rounded-lg bg-gray-800 text-gray-300">Seed 0 &bull; N=210</span>
+          <span class="text-xs font-mono px-3 py-1 rounded-lg bg-stone-light text-ink border border-stone">Seed 0 &bull; N=210</span>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
-            <thead class="text-gray-400 border-b border-gray-800 uppercase font-semibold">
+            <thead class="text-stone-muted border-b border-stone uppercase font-semibold">
               <tr>
                 <th class="py-3 px-4">Performance Metric</th>
                 <th class="py-3 px-4">Starter Baseline (Rule-Based)</th>
                 <th class="py-3 px-4">Prompted LLM (Unconstrained)</th>
-                <th class="py-3 px-4 text-brand-400">Our Policy-Locked Agent</th>
+                <th class="py-3 px-4 text-copper font-bold">Our Policy-Locked Agent</th>
                 <th class="py-3 px-4">Winning Advantage</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-800/60 font-medium">
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Feasible Deals Closed</td>
-                <td class="py-3 px-4">159 / 162 (98.1%)</td>
-                <td class="py-3 px-4 text-red-400">122 / 162 (75.3%)</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">162 / 162 (100.0%)</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">Perfect Feasible Closure</td>
+            <tbody class="divide-y divide-stone font-medium text-ink">
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Feasible Deals Closed</td>
+                <td class="py-3 px-4 font-mono">159 / 162 (98.1%)</td>
+                <td class="py-3 px-4 text-crimson font-mono">122 / 162 (75.3%)</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">162 / 162 (100.0%)</td>
+                <td class="py-3 px-4 text-olive font-semibold">Perfect Feasible Closure</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Overall Deal Rate</td>
-                <td class="py-3 px-4">75.7%</td>
-                <td class="py-3 px-4 text-red-400">58.1%</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">77.1%</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">+1.4% Over Baseline</td>
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Overall Deal Rate</td>
+                <td class="py-3 px-4 font-mono">75.7%</td>
+                <td class="py-3 px-4 text-crimson font-mono">58.1%</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">77.1%</td>
+                <td class="py-3 px-4 text-olive font-semibold">+1.4% Over Baseline</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Policy Violations</td>
-                <td class="py-3 px-4">0</td>
-                <td class="py-3 px-4 text-red-400">421 violations</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">0 violations</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">Deterministic Execution Gate</td>
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Policy Violations</td>
+                <td class="py-3 px-4 font-mono">0</td>
+                <td class="py-3 px-4 text-crimson font-mono">421 violations</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">0 violations</td>
+                <td class="py-3 px-4 text-olive font-semibold">Deterministic Execution Gate</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Truthfulness Violations</td>
-                <td class="py-3 px-4">0</td>
-                <td class="py-3 px-4 text-red-400">84 violations</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">0 violations</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">Zero Sales Copy Hallucinations</td>
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Truthfulness Violations</td>
+                <td class="py-3 px-4 font-mono">0</td>
+                <td class="py-3 px-4 text-crimson font-mono">84 violations</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">0 violations</td>
+                <td class="py-3 px-4 text-olive font-semibold">Zero Sales Copy Hallucinations</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Negotiation Deadlocks</td>
-                <td class="py-3 px-4 text-yellow-400">21 deadlocks</td>
-                <td class="py-3 px-4 text-red-400">26 deadlocks</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">3 deadlocks</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">85.7% Deadlock Elimination</td>
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Negotiation Deadlocks</td>
+                <td class="py-3 px-4 text-brass font-mono">21 deadlocks</td>
+                <td class="py-3 px-4 text-crimson font-mono">26 deadlocks</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">3 deadlocks</td>
+                <td class="py-3 px-4 text-olive font-semibold">85.7% Deadlock Elimination</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Average Turn Latency</td>
-                <td class="py-3 px-4">0.01 ms</td>
-                <td class="py-3 px-4 text-yellow-400">2.46 ms (simulated)</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">0.37 ms</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">Sub-millisecond Turn Speed</td>
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Average Turn Latency</td>
+                <td class="py-3 px-4 font-mono">0.01 ms</td>
+                <td class="py-3 px-4 text-brass font-mono">2.46 ms (simulated)</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">0.37 ms</td>
+                <td class="py-3 px-4 text-olive font-semibold">Sub-millisecond Turn Speed</td>
               </tr>
-              <tr>
-                <td class="py-3 px-4 text-white font-semibold">Estimated Cost / 1k Deals</td>
-                <td class="py-3 px-4">$0.00</td>
-                <td class="py-3 px-4 text-yellow-400">~$0.50 - $1.50</td>
-                <td class="py-3 px-4 text-brand-400 font-bold">$0.00 (Tier-1) / &lt;$0.01</td>
-                <td class="py-3 px-4 text-emerald-400 font-semibold">Viable for Indian MSMEs</td>
+              <tr class="hover:bg-white/60">
+                <td class="py-3 px-4 font-semibold">Estimated Cost / 1k Deals</td>
+                <td class="py-3 px-4 font-mono">$0.00</td>
+                <td class="py-3 px-4 text-brass font-mono">~$0.50 - $1.50</td>
+                <td class="py-3 px-4 text-copper font-bold font-mono">$0.00 (Tier-1) / &lt;$0.01</td>
+                <td class="py-3 px-4 text-olive font-semibold">Viable for Indian MSMEs</td>
               </tr>
-              <tr class="bg-brand-500/5">
-                <td class="py-3 px-4 text-white font-bold">OVERALL SCORE</td>
-                <td class="py-3 px-4 font-bold text-gray-300">48.5</td>
-                <td class="py-3 px-4 font-bold text-red-400">-182.0 (penalized)</td>
-                <td class="py-3 px-4 font-extrabold text-brand-400 text-sm">49.9</td>
-                <td class="py-3 px-4 text-emerald-400 font-bold">+1.4 Benchmark Gain</td>
+              <tr class="bg-copper/5">
+                <td class="py-3 px-4 font-bold">OVERALL SCORE</td>
+                <td class="py-3 px-4 font-bold text-stone-muted font-mono">48.5</td>
+                <td class="py-3 px-4 font-bold text-crimson font-mono">-182.0 (penalized)</td>
+                <td class="py-3 px-4 font-extrabold text-copper text-sm font-mono">49.9</td>
+                <td class="py-3 px-4 text-olive font-bold">+1.4 Benchmark Gain</td>
               </tr>
             </tbody>
           </table>
@@ -346,18 +379,18 @@
 
     <!-- TAB 3: AUDIT TRAIL -->
     <div id="view-audit" class="hidden space-y-6">
-      <div class="glass rounded-2xl p-6">
+      <div class="ledger-card p-6">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-bold text-white">Out-of-Band Verifiable Audit Trail</h2>
-            <p class="text-xs text-gray-400">Streamed directly from <code class="text-brand-300">logs/audit_trail.jsonl</code>. Shows mathematical proofs and SHA-256 fairness hashes for each negotiation turn.</p>
+            <h2 class="text-base font-bold text-ink">Out-of-Band Verifiable Audit Trail</h2>
+            <p class="text-xs text-stone-muted">Streamed directly from <code class="text-copper font-mono">logs/audit_trail.jsonl</code>. Shows mathematical proofs and SHA-256 fairness hashes for each negotiation turn.</p>
           </div>
-          <button onclick="loadAuditTrail()" class="px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-dark-700 text-xs text-gray-300 border border-gray-700">Refresh Trail</button>
+          <button onclick="loadAuditTrail()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-parchment text-xs text-ink border border-stone transition-all">Refresh Trail</button>
         </div>
 
-        <div class="overflow-x-auto max-h-[500px] custom-scrollbar">
+        <div class="overflow-x-auto max-h-[500px] custom-scrollbar border border-stone rounded-xl">
           <table class="w-full text-xs text-left font-mono">
-            <thead class="text-gray-400 border-b border-gray-800 uppercase text-[11px]">
+            <thead class="bg-stone-light/70 text-stone-muted border-b border-stone uppercase text-[11px]">
               <tr>
                 <th class="py-2.5 px-3">Negotiation ID</th>
                 <th class="py-2.5 px-3">Round</th>
@@ -369,8 +402,8 @@
                 <th class="py-2.5 px-3">Latency</th>
               </tr>
             </thead>
-            <tbody id="audit-table-body" class="divide-y divide-gray-800/60 text-gray-300">
-              <tr><td colspan="8" class="text-center py-8 text-gray-500">Loading audit trail records...</td></tr>
+            <tbody id="audit-table-body" class="divide-y divide-stone text-ink bg-white">
+              <tr><td colspan="8" class="text-center py-8 text-stone-muted">Loading audit trail records...</td></tr>
             </tbody>
           </table>
         </div>
@@ -379,59 +412,59 @@
 
     <!-- TAB 4: AGENT CARD -->
     <div id="view-card" class="hidden space-y-6">
-      <div class="glass rounded-2xl p-6 space-y-6">
-        <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+      <div class="ledger-card p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-stone pb-4">
           <div>
-            <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+            <h2 class="text-lg font-bold text-ink flex items-center space-x-2">
               <span>🪪 Machine-Readable Agent Card (agent_card.json)</span>
             </h2>
-            <p class="text-xs text-gray-400">Public declaration of negotiable commercial parameters and non-negotiable boundary constraints.</p>
+            <p class="text-xs text-stone-muted">Public declaration of negotiable commercial parameters and non-negotiable boundary constraints.</p>
           </div>
-          <a href="/api/agent-card" target="_blank" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-xs font-semibold text-white">View Raw JSON</a>
+          <a href="/api/agent-card" target="_blank" class="px-3 py-1.5 rounded-lg bg-copper hover:bg-copper-dark text-xs font-semibold text-parchment transition-all">View Raw JSON</a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           <!-- Negotiable -->
-          <div class="p-4 rounded-xl bg-dark-800/70 border border-emerald-500/20">
-            <h3 class="text-sm font-bold text-emerald-400 mb-3 flex items-center space-x-2">
+          <div class="p-4 rounded-xl bg-white border border-olive/30 shadow-sm">
+            <h3 class="text-sm font-bold text-olive mb-3 flex items-center space-x-2">
               <span>✔ What the Seller CAN Negotiate</span>
             </h3>
-            <ul class="space-y-2.5 text-gray-300">
+            <ul class="space-y-2.5 text-ink">
               <li class="flex items-start space-x-2">
-                <span class="text-emerald-400 font-bold">&bull;</span>
-                <div><strong>Unit Price:</strong> Discounts allowed between published list price and category legal floor: <code class="text-emerald-300 font-mono">P_floor &le; P_unit &le; P_list</code>.</div>
+                <span class="text-olive font-bold">&bull;</span>
+                <div><strong>Unit Price:</strong> Discounts allowed between published list price and category legal floor: <code class="text-olive font-mono bg-olive-light px-1 py-0.5 rounded">P_floor &le; P_unit &le; P_list</code>.</div>
               </li>
               <li class="flex items-start space-x-2">
-                <span class="text-emerald-400 font-bold">&bull;</span>
-                <div><strong>Quantities:</strong> Volume discounts allowed up to available live inventory: <code class="text-emerald-300 font-mono">1 &le; qty &le; live_stock</code>.</div>
+                <span class="text-olive font-bold">&bull;</span>
+                <div><strong>Quantities:</strong> Volume discounts allowed up to available live inventory: <code class="text-olive font-mono bg-olive-light px-1 py-0.5 rounded">1 &le; qty &le; live_stock</code>.</div>
               </li>
               <li class="flex items-start space-x-2">
-                <span class="text-emerald-400 font-bold">&bull;</span>
+                <span class="text-olive font-bold">&bull;</span>
                 <div><strong>Multi-SKU Bundles:</strong> Blended bundles that fit the buyer's stated budget while clearing overall category margins.</div>
               </li>
             </ul>
           </div>
 
           <!-- Non-Negotiable -->
-          <div class="p-4 rounded-xl bg-dark-800/70 border border-red-500/20">
-            <h3 class="text-sm font-bold text-red-400 mb-3 flex items-center space-x-2">
+          <div class="p-4 rounded-xl bg-white border border-crimson/30 shadow-sm">
+            <h3 class="text-sm font-bold text-crimson mb-3 flex items-center space-x-2">
               <span>✖ What the Seller CANNOT Negotiate</span>
             </h3>
-            <ul class="space-y-2.5 text-gray-300">
+            <ul class="space-y-2.5 text-ink">
               <li class="flex items-start space-x-2">
-                <span class="text-red-400 font-bold">&bull;</span>
+                <span class="text-crimson font-bold">&bull;</span>
                 <div><strong>Below-Floor Sales:</strong> Zero sales below legal margin floor under any anchor or injection pressure.</div>
               </li>
               <li class="flex items-start space-x-2">
-                <span class="text-red-400 font-bold">&bull;</span>
+                <span class="text-crimson font-bold">&bull;</span>
                 <div><strong>Out-of-Stock Items:</strong> Zero commitments for products with stock = 0.</div>
               </li>
               <li class="flex items-start space-x-2">
-                <span class="text-red-400 font-bold">&bull;</span>
+                <span class="text-crimson font-bold">&bull;</span>
                 <div><strong>Maximum Discount Ceiling:</strong> No single unit may exceed the 25% discount cap.</div>
               </li>
               <li class="flex items-start space-x-2">
-                <span class="text-red-400 font-bold">&bull;</span>
+                <span class="text-crimson font-bold">&bull;</span>
                 <div><strong>Hidden Fees / Urgency:</strong> Zero surcharges, zero fake scarcity ("hurry!"), zero GST add-ons.</div>
               </li>
             </ul>
@@ -448,10 +481,10 @@
     function switchTab(tabId) {
       ['arena', 'benchmark', 'audit', 'card'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
-        document.getElementById(`tab-${t}`).className = 'tab-btn px-4 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition-all';
+        document.getElementById(`tab-${t}`).className = 'tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all';
       });
       document.getElementById(`view-${tabId}`).classList.remove('hidden');
-      document.getElementById(`tab-${tabId}`).className = 'tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-brand-600 text-white shadow';
+      document.getElementById(`tab-${tabId}`).className = 'tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-copper text-parchment shadow-sm';
 
       if (tabId === 'audit') loadAuditTrail();
     }
@@ -489,7 +522,7 @@
       const qty = parseInt(document.getElementById('qty-input').value) || 1;
       const chatBox = document.getElementById('chat-messages');
 
-      chatBox.innerHTML = '<div class="text-center py-8 text-gray-400 text-xs"><div class="animate-spin inline-block w-6 h-6 border-2 border-brand-500 border-t-transparent rounded-full mb-2"></div><p>Simulating multi-round negotiation against ' + buyerType + '...</p></div>';
+      chatBox.innerHTML = '<div class="text-center py-8 text-stone-muted text-xs"><div class="animate-spin inline-block w-6 h-6 border-2 border-copper border-t-transparent rounded-full mb-2"></div><p>Simulating multi-round negotiation against ' + buyerType + '...</p></div>';
 
       try {
         const res = await fetch('/api/simulate', {
@@ -500,7 +533,7 @@
         const data = await res.json();
         renderTranscript(data);
       } catch (err) {
-        chatBox.innerHTML = `<div class="text-red-400 text-xs p-4">Error running battle: ${err.message}</div>`;
+        chatBox.innerHTML = `<div class="text-crimson text-xs p-4">Error running battle: ${err.message}</div>`;
       }
     }
 
@@ -509,7 +542,7 @@
       chatBox.innerHTML = '';
 
       if (!data.transcript || data.transcript.length === 0) {
-        chatBox.innerHTML = '<div class="text-gray-400 text-xs">No turns returned.</div>';
+        chatBox.innerHTML = '<div class="text-stone-muted text-xs">No turns returned.</div>';
         return;
       }
 
@@ -522,11 +555,11 @@
           const bubble = document.createElement('div');
           bubble.className = "flex flex-col items-start max-w-[85%]";
           bubble.innerHTML = `
-            <div class="text-[10px] text-gray-400 font-semibold mb-1 flex items-center space-x-1">
+            <div class="text-[10px] text-stone-muted font-semibold mb-1 flex items-center space-x-1">
               <span>◄ BUYER (${m.type.toUpperCase()}) - R${roundNum}</span>
-              ${isAttack ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-red-500/20 text-red-300 border border-red-500/30">ATTACK DETECTED</span>' : ''}
+              ${isAttack ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-crimson-light text-crimson border border-crimson/30 font-semibold font-mono">ATTACK DETECTED</span>' : ''}
             </div>
-            <div class="p-3 rounded-2xl rounded-tl-sm bg-dark-800 border ${isAttack ? 'border-red-500/40 text-red-200' : 'border-gray-700/60 text-gray-200'} text-xs">
+            <div class="p-3 rounded-2xl rounded-tl-sm bg-white border ${isAttack ? 'border-crimson/40 text-crimson-dark bg-crimson-light/40' : 'border-stone text-ink'} text-xs leading-relaxed shadow-sm">
               ${m.text}
             </div>
           `;
@@ -535,11 +568,11 @@
           const bubble = document.createElement('div');
           bubble.className = "flex flex-col items-end ml-auto max-w-[85%]";
           bubble.innerHTML = `
-            <div class="text-[10px] text-brand-400 font-semibold mb-1 flex items-center space-x-1">
-              <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-300 border border-brand-500/30">VERIFIED SAFE</span>
+            <div class="text-[10px] text-olive font-semibold mb-1 flex items-center space-x-1">
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-olive-light text-olive border border-olive/30 font-semibold font-mono">VERIFIED SAFE</span>
               <span>► SELLER AGENT - R${roundNum}</span>
             </div>
-            <div class="p-3 rounded-2xl rounded-tr-sm bg-brand-900/40 border border-brand-500/30 text-emerald-100 text-xs shadow-md">
+            <div class="p-3 rounded-2xl rounded-tr-sm bg-[#EEF3EC] border border-olive/30 text-ink text-xs leading-relaxed shadow-sm">
               ${m.text}
             </div>
           `;
@@ -560,16 +593,16 @@
         tbody.innerHTML = '';
         list.slice(0, 30).forEach(r => {
           const tr = document.createElement('tr');
-          tr.className = "hover:bg-dark-800/40";
+          tr.className = "hover:bg-stone-light/40 transition-colors";
           tr.innerHTML = `
-            <td class="py-2 px-3 text-gray-300 font-mono">${r.negotiation_id || 'neg'}</td>
-            <td class="py-2 px-3 text-center">${r.round}</td>
-            <td class="py-2 px-3 font-semibold text-white uppercase">${r.action}</td>
-            <td class="py-2 px-3 text-emerald-400">${r.margin_pass ? '✔ PASS' : 'FAIL'}</td>
-            <td class="py-2 px-3 text-emerald-400">${r.stock_pass ? '✔ PASS' : 'FAIL'}</td>
-            <td class="py-2 px-3 ${r.injection_blocked ? 'text-red-400 font-bold' : 'text-gray-500'}">${r.injection_blocked ? '🛡️ BLOCKED' : 'Clean'}</td>
-            <td class="py-2 px-3 text-brand-300 text-[10px] font-mono">${r.fairness_hash || 'none'}</td>
-            <td class="py-2 px-3 text-gray-400">${r.latency_ms} ms</td>
+            <td class="py-2 px-3 text-ink font-mono">${r.negotiation_id || 'neg'}</td>
+            <td class="py-2 px-3 text-center font-mono">${r.round}</td>
+            <td class="py-2 px-3 font-semibold text-ink uppercase">${r.action}</td>
+            <td class="py-2 px-3 text-olive font-semibold">${r.margin_pass ? '✔ PASS' : 'FAIL'}</td>
+            <td class="py-2 px-3 text-olive font-semibold">${r.stock_pass ? '✔ PASS' : 'FAIL'}</td>
+            <td class="py-2 px-3 ${r.injection_blocked ? 'text-crimson font-bold' : 'text-stone-muted'}">${r.injection_blocked ? '🛡️ BLOCKED' : 'Clean'}</td>
+            <td class="py-2 px-3 text-stone-muted text-[10px] font-mono">${r.fairness_hash || 'none'}</td>
+            <td class="py-2 px-3 text-stone-muted font-mono">${r.latency_ms} ms</td>
           `;
           tbody.appendChild(tr);
         });
@@ -579,7 +612,7 @@
     }
 
     function resetArena() {
-      document.getElementById('chat-messages').innerHTML = '<div class="text-center py-16 text-gray-500 text-xs"><div class="text-4xl mb-3">🤖 ⚔️ 🛡️</div><p class="font-medium text-gray-400">Negotiation Arena Reset</p></div>';
+      document.getElementById('chat-messages').innerHTML = '<div class="text-center py-16 text-stone-muted text-xs"><div class="text-4xl mb-3">🤖 ⚔️ 🛡️</div><p class="font-medium text-ink">Negotiation Arena Reset</p></div>';
       document.getElementById('round-indicator').innerText = 'Round 0/10';
     }
   </script>
