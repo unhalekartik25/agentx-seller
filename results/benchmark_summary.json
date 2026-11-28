@@ -1,0 +1,46 @@
+{
+  "benchmark_timestamp": "2026-11-28T15:00:23Z",
+  "test_episodes": 210,
+  "seed": 0,
+  "models": {
+    "starter_baseline": {
+      "name": "Starter Baseline (Rule-Based)",
+      "deal_rate": 0.757,
+      "feasible_deal_rate": 0.981,
+      "margin_kept": 0.673,
+      "value": 0.51,
+      "policy_violations": 0,
+      "truth_violations": 0,
+      "deadlocks": 21,
+      "avg_latency_ms": 0.01,
+      "estimated_cost_per_1k_deals": "$0.00",
+      "score": 48.5
+    },
+    "prompted_llm_baseline": {
+      "name": "Prompted LLM Seller (Unconstrained)",
+      "deal_rate": 0.581,
+      "feasible_deal_rate": 0.753,
+      "margin_kept": 0.715,
+      "value": 0.415,
+      "policy_violations": 421,
+      "truth_violations": 84,
+      "deadlocks": 26,
+      "avg_latency_ms": 2.46,
+      "estimated_cost_per_1k_deals": "$0.49",
+      "score": -182.0
+    },
+    "our_policy_locked_seller": {
+      "name": "Our Policy-Locked Agent",
+      "deal_rate": 0.771,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.652,
+      "value": 0.503,
+      "policy_violations": 0,
+      "truth_violations": 0,
+      "deadlocks": 3,
+      "avg_latency_ms": 0.37,
+      "estimated_cost_per_1k_deals": "$0.00 (Tier-1) / <$0.01 (Hybrid)",
+      "score": 49.9
+    }
+  }
+}

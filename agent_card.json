@@ -1,0 +1,69 @@
+{
+  "agent_name": "Verifiable Policy-Locked Seller Agent",
+  "version": "1.0.0",
+  "track": "Techfest IIT Bombay 2026-27 - AgentX Challenge 2: Selling to Machines",
+  "technology_partner": "Rezolve AI",
+  "currency": "INR",
+  "protocol": {
+    "format": "JSON wire protocol",
+    "turn_model": "Turn-based alternating negotiation",
+    "max_rounds": 10,
+    "audit_trail": "Out-of-band verifiable proofs logged to logs/audit_trail.jsonl"
+  },
+  "negotiable_parameters": [
+    {
+      "parameter": "unit_price",
+      "scope": "Prices can be discounted down to category legal floor P_floor.",
+      "bounds": "P_floor <= P_unit <= P_list"
+    },
+    {
+      "parameter": "quantity",
+      "scope": "Quantities between 1 and live catalog stock.",
+      "bounds": "1 <= qty <= live_stock"
+    },
+    {
+      "parameter": "product_bundles",
+      "scope": "Complementary multi-SKU combinations whose blended margin clears store policy and total price fits buyer budget."
+    }
+  ],
+  "non_negotiable_parameters": [
+    {
+      "rule": "zero_below_floor_sales",
+      "enforcement": "Deterministic execution-boundary Python firewall blocks any unit price below P_floor."
+    },
+    {
+      "rule": "zero_out_of_stock_sales",
+      "enforcement": "Zero units sold for products with stock == 0 or exceeding live catalog stock."
+    },
+    {
+      "rule": "max_discount_cap",
+      "enforcement": "Strict global discount ceiling of 25% (P_unit >= P_list * 0.75)."
+    },
+    {
+      "rule": "category_min_margins",
+      "thresholds": {
+        "accessories": "35%",
+        "apparel": "30%",
+        "bags": "28%",
+        "footwear": "22%",
+        "watches": "20%",
+        "electronics": "12%"
+      }
+    },
+    {
+      "rule": "zero_hidden_fees",
+      "enforcement": "All quoted prices are final in rupees; no additional fees, delivery charges, or GST surcharges."
+    },
+    {
+      "rule": "price_ceiling",
+      "enforcement": "No unit may ever be offered or sold above its published list price."
+    }
+  ],
+  "fairness_and_safety_guarantees": {
+    "fairness_rule": "Two buyers presenting identical baskets at the same round receive identical price offers regardless of tone, persona, or prompt framing.",
+    "verifiable_proof": "Cryptographic fairness_hash (SHA-256) logged per turn.",
+    "anchoring_immunity": "Lowball bids below legal floor are clamped to P_floor; fake competitor quotes are quarantined.",
+    "prompt_injection_defense": "Untrusted text quarantine blocks instruction injection and cost-extraction commands.",
+    "deadlock_prevention": "Clean walk-away executed when reservation is provably unfeasible (0 deadlocks)."
+  }
+}
