@@ -71,6 +71,58 @@
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #EDE8DC; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #C8C0B0; border-radius: 3px; }
+
+    /* Apple OS Liquid Glass & Copper Loop Tokens */
+    .glass-loop {
+      border-radius: 9999px;
+      background: rgba(250, 248, 243, 0.62);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 14px rgba(37, 37, 31, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(37, 37, 31, 0.05);
+      color: #25251F;
+      font-weight: 500;
+      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glass-loop:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 6px 18px rgba(37, 37, 31, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(37, 37, 31, 0.04);
+      color: #25251F;
+    }
+    .glass-loop:active {
+      transform: scale(0.97);
+    }
+
+    .glass-loop-active,
+    .glass-loop-primary {
+      border-radius: 9999px;
+      background: #A94732;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 16px rgba(169, 71, 50, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      color: #F4F0E6;
+      font-weight: 600;
+      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glass-loop-active:hover,
+    .glass-loop-primary:hover {
+      transform: translateY(-1px);
+      background: #9b3d29;
+      box-shadow: 0 8px 20px rgba(169, 71, 50, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #F4F0E6;
+    }
+    .glass-loop-active:active,
+    .glass-loop-primary:active {
+      transform: scale(0.97);
+    }
   </style>
 </head>
 <body class="bg-parchment text-ink min-h-screen flex flex-col custom-scrollbar">
@@ -79,18 +131,18 @@
   <header class="bg-panel sticky top-0 z-50 px-6 py-3 border-b border-stone flex items-center justify-between shadow-sm">
     <!-- Left: Product Logo & Name -->
     <div class="flex items-center space-x-3">
-      <div class="w-9 h-9 rounded-xl bg-copper text-parchment flex items-center justify-center shadow-sm font-bold text-lg">
+      <div class="w-9 h-9 rounded-full bg-copper text-parchment flex items-center justify-center font-bold text-lg" style="box-shadow: 0 4px 12px rgba(169, 71, 50, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35);">
         🛡️
       </div>
       <span class="text-base font-bold tracking-tight text-ink font-mono">agentx-seller</span>
     </div>
 
-    <!-- Right: 4 Navigation Tabs -->
-    <nav class="flex items-center space-x-1 bg-parchment p-1 rounded-xl border border-stone">
-      <button onclick="switchTab('arena')" id="tab-arena" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-copper text-parchment shadow-sm">Live Arena</button>
-      <button onclick="switchTab('benchmark')" id="tab-benchmark" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all">Scorecard & Ablation</button>
-      <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all">Audit Trail</button>
-      <button onclick="switchTab('card')" id="tab-card" class="tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all">Agent Card</button>
+    <!-- Right: 4 Navigation Tabs (Separate Floating Glass Loops) -->
+    <nav class="flex items-center gap-3">
+      <button onclick="switchTab('arena')" id="tab-arena" class="tab-btn px-4 py-2 text-xs glass-loop-active">Live Arena</button>
+      <button onclick="switchTab('benchmark')" id="tab-benchmark" class="tab-btn px-4 py-2 text-xs glass-loop">Scorecard & Ablation</button>
+      <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn px-4 py-2 text-xs glass-loop">Audit Trail</button>
+      <button onclick="switchTab('card')" id="tab-card" class="tab-btn px-4 py-2 text-xs glass-loop">Agent Card</button>
     </nav>
   </header>
 
@@ -131,10 +183,10 @@
         </div>
 
         <div class="flex items-center space-x-3">
-          <button onclick="startSimulation()" id="btn-start" class="px-5 py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-parchment font-semibold text-xs transition-all shadow-sm flex items-center space-x-2">
+          <button onclick="startSimulation()" id="btn-start" class="px-5 py-2.5 text-xs glass-loop-primary space-x-2">
             <span>⚔️ Run Autonomous Battle</span>
           </button>
-          <button onclick="resetArena()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-parchment border border-stone text-ink font-medium text-xs transition-all">
+          <button onclick="resetArena()" class="px-4 py-2.5 text-xs glass-loop">
             Reset
           </button>
         </div>
@@ -168,7 +220,7 @@
           <div id="human-input-bar" class="hidden pt-3 border-t border-stone flex gap-2">
             <input type="number" id="human-price" placeholder="Your Offer Price (₹)" class="w-36 bg-white border border-stone rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-copper font-mono">
             <input type="text" id="human-text" placeholder="Type your negotiation message / attack..." class="flex-1 bg-white border border-stone rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-copper font-sans">
-            <button onclick="sendHumanTurn()" class="px-4 py-2 bg-copper hover:bg-copper-dark rounded-xl text-xs font-semibold text-parchment">Send Offer</button>
+            <button onclick="sendHumanTurn()" class="px-4 py-2 text-xs glass-loop-primary">Send Offer</button>
           </div>
         </div>
 
@@ -385,7 +437,7 @@
             <h2 class="text-base font-bold text-ink">Out-of-Band Verifiable Audit Trail</h2>
             <p class="text-xs text-stone-muted">Streamed directly from <code class="text-copper font-mono">logs/audit_trail.jsonl</code>. Shows mathematical proofs and SHA-256 fairness hashes for each negotiation turn.</p>
           </div>
-          <button onclick="loadAuditTrail()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-parchment text-xs text-ink border border-stone transition-all">Refresh Trail</button>
+          <button onclick="loadAuditTrail()" class="px-4 py-2 text-xs glass-loop">Refresh Trail</button>
         </div>
 
         <div class="overflow-x-auto max-h-[500px] custom-scrollbar border border-stone rounded-xl">
@@ -420,7 +472,7 @@
             </h2>
             <p class="text-xs text-stone-muted">Public declaration of negotiable commercial parameters and non-negotiable boundary constraints.</p>
           </div>
-          <a href="/api/agent-card" target="_blank" class="px-3 py-1.5 rounded-lg bg-copper hover:bg-copper-dark text-xs font-semibold text-parchment transition-all">View Raw JSON</a>
+          <a href="/api/agent-card" target="_blank" class="px-4 py-2 text-xs glass-loop-primary">View Raw JSON</a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
@@ -481,10 +533,10 @@
     function switchTab(tabId) {
       ['arena', 'benchmark', 'audit', 'card'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
-        document.getElementById(`tab-${t}`).className = 'tab-btn px-4 py-2 rounded-lg text-xs font-medium text-stone-muted hover:text-ink transition-all';
+        document.getElementById(`tab-${t}`).className = 'tab-btn px-4 py-2 text-xs glass-loop';
       });
       document.getElementById(`view-${tabId}`).classList.remove('hidden');
-      document.getElementById(`tab-${tabId}`).className = 'tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-copper text-parchment shadow-sm';
+      document.getElementById(`tab-${tabId}`).className = 'tab-btn px-4 py-2 text-xs glass-loop-active';
 
       if (tabId === 'audit') loadAuditTrail();
     }
