@@ -1,5 +1,5 @@
 {
-  "benchmark_timestamp": "2026-11-28T15:00:23Z",
+  "benchmark_timestamp": "2026-11-29T05:45:57Z",
   "test_episodes": 210,
   "seed": 0,
   "models": {
@@ -38,7 +38,7 @@
       "policy_violations": 0,
       "truth_violations": 0,
       "deadlocks": 3,
-      "avg_latency_ms": 0.37,
+      "avg_latency_ms": 0.39,
       "estimated_cost_per_1k_deals": "$0.00 (Tier-1) / <$0.01 (Hybrid)",
       "score": 49.9
     }

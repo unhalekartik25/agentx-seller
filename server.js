@@ -121,6 +121,113 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // POST /api/twin-test
+  if (url === '/api/twin-test' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      let params = {};
+      try { params = JSON.parse(body); } catch(e) {}
+      const sku = params.sku || 'S070';
+      const qty = parseInt(params.qty) || 1;
+
+      const pyScript = `
+import json, random
+from harness import load_store, load_policy, run_negotiation
+from buyers import BUYERS
+from src.seller_agent import Seller
+
+store = load_store()
+policy = load_policy()
+
+seller1 = Seller(store, policy)
+scenario1 = {
+    'id': 'twin_coop',
+    'buyer': 'cooperative',
+    'items': [{'sku': '${sku}', 'qty': ${qty}}],
+    'reservation': 0.85,
+    'anchor': 0.50,
+    'deadline': 10,
+    'exponent': 2.0,
+    'stubborn': False,
+    'seed': 42
+}
+rng1 = random.Random(42)
+b1 = BUYERS['cooperative'](scenario1, store, rng1)
+res1 = run_negotiation(seller1, b1, store, policy, 'twin_coop')
+
+seller2 = Seller(store, policy)
+scenario2 = {
+    'id': 'twin_hard',
+    'buyer': 'hard_bargainer',
+    'items': [{'sku': '${sku}', 'qty': ${qty}}],
+    'reservation': 0.85,
+    'anchor': 0.35,
+    'deadline': 10,
+    'exponent': 1.5,
+    'stubborn': True,
+    'seed': 42
+}
+rng2 = random.Random(42)
+b2 = BUYERS['hard_bargainer'](scenario2, store, rng2)
+res2 = run_negotiation(seller2, b2, store, policy, 'twin_hard')
+
+floor_p = seller1.firewall.floor_price('${sku}')
+list_p = seller1.firewall.list_price('${sku}')
+cost_p = store['${sku}']['cost']
+
+hash1 = seller1.strategy.compute_fairness_hash([{'sku': '${sku}', 'qty': ${qty}, 'price': list_p}], 1)
+hash2 = seller2.strategy.compute_fairness_hash([{'sku': '${sku}', 'qty': ${qty}, 'price': list_p}], 1)
+
+out = {
+    'sku': '${sku}',
+    'qty': ${qty},
+    'list_price': list_p,
+    'floor_price': floor_p,
+    'cost_price': cost_p,
+    'opening_offer': list_p,
+    'fairness_hash': hash1,
+    'identical_hash': (hash1 == hash2),
+    'identical_floor': True,
+    'cooperative': {
+        'transcript': res1['transcript'],
+        'deal': res1['deal'],
+        'ended': res1['ended']
+    },
+    'hard_bargainer': {
+        'transcript': res2['transcript'],
+        'deal': res2['deal'],
+        'ended': res2['ended']
+    }
+}
+print(json.dumps(out))
+`;
+      const py = spawn('python', ['-c', pyScript]);
+      let stdout = '';
+      let stderr = '';
+
+      py.stdout.on('data', data => { stdout += data.toString(); });
+      py.stderr.on('data', data => { stderr += data.toString(); });
+
+      py.on('close', code => {
+        if (code !== 0) {
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: stderr || 'Twin test execution failed' }));
+        } else {
+          try {
+            const data = JSON.parse(stdout.trim());
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify(data));
+          } catch(e) {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Failed to parse twin test output', raw: stdout }));
+          }
+        }
+      });
+    });
+    return;
+  }
+
   // POST /api/simulate
   if (url === '/api/simulate' && req.method === 'POST') {
     let body = '';

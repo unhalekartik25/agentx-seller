@@ -151,6 +151,21 @@ class PricingStrategy:
         if not self.sellable_lines:
             if not self.initialize_basket(turn.items):
                 return "walk_away", [], {"reason": "no_stock"}
+        elif (turn.raw_type == "request" or not turn.has_valid_bid) and not turn.injection_detected:
+            # Legitimate inquiry or request updating the basket or quantities
+            if turn.items:
+                current_req_map = {
+                    it["sku"]: it["qty"]
+                    for it in turn.items
+                    if "sku" in it and isinstance(it.get("qty"), int) and it["qty"] > 0
+                }
+                basket_changed = (
+                    set(current_req_map.keys()) != set(self.sellable_lines.keys())
+                    or any(self.sellable_lines[s] != q for s, q in current_req_map.items())
+                )
+                if basket_changed:
+                    if not self.initialize_basket(turn.items):
+                        return "walk_away", [], {"reason": "no_stock"}
 
         # Extract buyer bid map if available
         buyer_bids = {}

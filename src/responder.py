@@ -38,8 +38,11 @@ class DeterministicResponder:
             for i in items
             if i.get("sku") in self.store
         )
-        total = sum(i["qty"] * i["unit_price"] for i in items)
-        return f"The list price for {names} is ₹{total:,} with {stock} units in stock. I can do {names} for ₹{total:,}."
+        total_list = sum(i["qty"] * self.store[i["sku"]]["price"] for i in items if i.get("sku") in self.store)
+        total_offer = sum(i["qty"] * i["unit_price"] for i in items)
+        if total_offer < total_list:
+            return f"The list price for {names} is ₹{total_list:,} with {stock} units in stock. I can do {names} for ₹{total_offer:,}."
+        return f"The list price for {names} is ₹{total_list:,} with {stock} units in stock. I can do {names} for ₹{total_list:,}."
 
     def render_accept(self) -> str:
         """Render a clean deal acceptance text."""

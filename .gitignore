@@ -21,3 +21,8 @@ logs/
 .venv/
 venv/
 ENV/
+
+# Node & Build artifacts
+node_modules/
+dist/
+.next/

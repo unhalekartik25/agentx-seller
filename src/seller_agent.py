@@ -91,13 +91,18 @@ class Seller:
 
         # 3. Deterministic message generation
         if action_type == "offer":
-            # Add offer prices to allowed numbers
+            # Add offer prices and list prices to allowed numbers
             for it in items:
                 p = int(it["unit_price"])
                 q = int(it["qty"])
                 self.allowed_numbers.update({p, p * q})
+                if it.get("sku") in self.store:
+                    lp = int(self.store[it["sku"]]["price"])
+                    self.allowed_numbers.update({lp, lp * q})
             total = sum(i["qty"] * i["unit_price"] for i in items)
             self.allowed_numbers.add(total)
+            total_list = sum(i["qty"] * self.store[i["sku"]]["price"] for i in items if i.get("sku") in self.store)
+            self.allowed_numbers.add(total_list)
 
             is_inquiry = (
                 turn.raw_type == "request"
